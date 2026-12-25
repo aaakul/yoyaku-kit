@@ -54,8 +54,7 @@ export type CreateReservationResult =
     };
 
 export type ActionResult<TCode extends string = string> =
-  | { success: true }
-  | { success: false; code: TCode; message: string };
+  { success: true } | { success: false; code: TCode; message: string };
 
 export async function createReservationAction(rawInput: unknown): Promise<CreateReservationResult> {
   const validated = reservationSchema.safeParse(rawInput);
